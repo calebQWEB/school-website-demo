@@ -1,26 +1,181 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "./theme.css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-manrope);
+  --font-serif: var(--font-fraunces);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+  color-scheme: light;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-fraunces);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+/* Hero entrance */
+.rise {
+  opacity: 0;
+  transform: translateY(22px);
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Hero globe */
+.globe * {
+  fill: none;
+  stroke: var(--color-accent-light);
+  stroke-width: 1;
+}
+.globe .f {
+  stroke-opacity: 0.28;
+}
+.globe .m {
+  stroke-width: 2;
+  stroke-opacity: 0.95;
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: draw 2.4s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+.globe .dot {
+  fill: var(--color-accent-light);
+  stroke: none;
+  opacity: 0;
+  animation: pop 0.6s 2.4s forwards;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pop {
+  to {
+    opacity: 1;
+  }
+}
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 45%, rgb(71 118 90 / 48%), transparent 34%),
+    var(--color-primary);
+  animation: page-loader-appear 180ms ease-out both;
+}
+
+.page-loader::before,
+.page-loader::after {
+  position: absolute;
+  width: min(76vw, 440px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 50%;
+  content: "";
+}
+
+.page-loader::after {
+  width: min(94vw, 560px);
+  border-color: rgb(255 255 255 / 6%);
+}
+
+.page-loader__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(100% - 40px, 300px);
+  flex-direction: column;
+  align-items: center;
+}
+
+.page-loader__logo {
+  overflow: hidden;
+  border-radius: 12px;
+  background: white;
+  padding: 5px 10px;
+  box-shadow: 0 16px 48px rgb(0 0 0 / 16%);
+}
+
+.page-loader__message {
+  margin-top: 24px;
+  color: rgb(255 255 255 / 82%);
+  font-family: var(--font-manrope);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.page-loader__track {
+  width: 140px;
+  height: 2px;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 20%);
+}
+
+.page-loader__progress {
+  display: block;
+  width: 36%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent-light);
+  animation: page-loader-progress 1.1s ease-in-out infinite;
+}
+
+@keyframes page-loader-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes page-loader-progress {
+  0% {
+    transform: translateX(-110%);
+  }
+  55% {
+    transform: translateX(90%);
+  }
+  100% {
+    transform: translateX(310%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .rise {
+    opacity: 1;
+    transform: none;
+  }
+  .globe .m {
+    stroke-dashoffset: 0;
+  }
+  .globe .dot {
+    opacity: 1;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }

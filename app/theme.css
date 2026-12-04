@@ -1,0 +1,16 @@
+/* THEME: the only file to edit when re-skinning for a new school. */
+@theme {
+  --color-primary: #244b38; /* muted forest green */
+  --color-primary-light: #35664b; /* soft evergreen */
+  --color-primary-glow: #47765a; /* subtle green glow */
+
+  --color-accent: #f7d500; /* warm bronze */
+  --color-accent-light: #c49a35; /* deeper antique gold */
+  --color-highlight: #e6c84f; /* soft golden yellow */
+
+  --color-page: #fafbf7; /* warm off-white */
+  --color-muted: #5d685f; /* muted body text */
+  --color-line: #e4e9e1; /* subtle borders */
+  --color-soft: #eff3ec; /* soft sage backgrounds */
+  --color-primary-bright: #47765a; /* featured card glow */
+}
