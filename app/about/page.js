@@ -3,70 +3,23 @@ import Container from "@/components/Container";
 import Image from "next/image";
 import { Kicker } from "@/components/SectionHead";
 import { about } from "@/lib/content";
+import { site } from "@/lib/site";
 
 export const metadata = {
   title: "About Us",
   description:
-    "Learn about Mate Group of Schools, our vision and mission, and the leadership team supporting every learner.",
+    "Learn about MNPS and MCHS, Christian schools founded by Ven. & Mrs. V.S. Adenugba, with an international curriculum and moral and spiritual emphasis.",
 };
 
 const leadershipTeam = [
-  {
-    role: "School leadership",
-    title: "Head of School",
-    name: "Oladipo Akinyemi",
-    image: "/images/head-1.jpg",
-    focus:
-      "Guides the school’s direction and supports a caring, ambitious learning community.",
-  },
-  {
-    role: "Early Years",
-    title: "Early Years Lead",
-    name: "Emeka Nwosu",
-    image: "/images/head-2.webp",
-    focus:
-      "Supports a warm, play-based start where children build confidence and curiosity.",
-  },
-  {
-    role: "Primary School",
-    title: "Primary School Lead",
-    name: "Folasade Balogun",
-    image: "/images/head-3.webp",
-    focus:
-      "Helps students build strong foundations and become active, confident learners.",
-  },
-  {
-    role: "Secondary School",
-    title: "Secondary School Lead",
-    name: "Amina Yusuf",
-    image: "/images/head-4.webp",
-    focus:
-      "Supports subject learning, student wellbeing and preparation for future pathways.",
-  },
+  { image: "/images/head-1.jpg" },
+  { image: "/images/head-2.webp" },
+  { image: "/images/head-3.webp" },
+  { image: "/images/head-4.webp" },
 ];
 
-const values = [
-  {
-    number: "01",
-    title: "Curiosity",
-    text: "We encourage students to ask questions, explore ideas and keep learning.",
-  },
-  {
-    number: "02",
-    title: "Care",
-    text: "We build a community where every child is known, respected and supported.",
-  },
-  {
-    number: "03",
-    title: "Integrity",
-    text: "We aim to act with honesty, responsibility and respect for others.",
-  },
-  {
-    number: "04",
-    title: "Growth",
-    text: "We help learners develop confidence, resilience and a sense of possibility.",
-  },
-];
+const values = about.coreValues;
+// TODO: Confirm leadership names, roles and profile details with the school.
 
 export default function AboutPage() {
   return (
@@ -85,9 +38,17 @@ export default function AboutPage() {
               A community built{" "}
               <em className="block italic text-primary">around every child.</em>
             </h1>
-            <p className="mb-8 max-w-[570px] text-lg text-muted">
-              {about.text} We bring Early Years, Primary and Secondary learners
-              together in a supportive Nigerian school community.
+            <p className="mb-4 max-w-[570px] text-lg text-muted">
+              {about.text}
+            </p>
+            <p className="mb-4 max-w-[570px] text-sm text-muted">
+              {about.history}
+            </p>
+            <p className="mb-4 max-w-[570px] text-sm text-muted">
+              {about.admissionStatement}
+            </p>
+            <p className="mb-8 max-w-[570px] text-sm text-muted">
+              {about.purpose}
             </p>
             <div className="flex flex-wrap gap-3">
               <Button href="#vision-mission">Our vision &amp; mission</Button>
@@ -124,28 +85,35 @@ export default function AboutPage() {
               Our direction
             </Kicker>
             <h2 className="mt-4 text-[clamp(34px,4.4vw,54px)]">
-              Purpose in every stage of learning.
+              Vision and mission.
             </h2>
+            <p className="mt-4 text-muted">
+              <span className="font-semibold text-primary">Motto:</span>{" "}
+              {about.motto}
+            </p>
           </div>
           <div className="grid gap-5 md:grid-cols-2">
             <article className="rounded-[24px] bg-primary p-7 text-white sm:p-9">
               <span className="font-serif text-2xl text-accent-light">01</span>
               <h3 className="mt-5 mb-3 text-[28px]">Our vision</h3>
-              <p className="max-w-[520px] text-white/75">
-                To train and develop children who are God fearing, role model
-                and who have great respect for their parents and country as a
-                whole.
-              </p>
+              <p className="max-w-[520px] text-white/75">{about.vision}</p>
             </article>
             <article className="rounded-[24px] border border-line bg-soft p-7 sm:p-9">
               <span className="font-serif text-2xl text-primary">02</span>
               <h3 className="mt-5 mb-3 text-[28px]">Our mission</h3>
-              <p className="max-w-[520px] text-muted">
-                Mate group of schools exists to provide moral, spiritual and
-                academic training for the pupils through a fully integrated
-                curriculum.
-              </p>
+              <p className="max-w-[520px] text-muted">{about.mission}</p>
             </article>
+          </div>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {site.campuses.map((campus) => (
+              <address
+                key={campus.shortName}
+                className="border-t border-line pt-4 text-sm not-italic"
+              >
+                <p className="font-semibold text-primary">{campus.name}</p>
+                <p className="mt-1 text-muted">{campus.address}</p>
+              </address>
+            ))}
           </div>
         </Container>
       </section>
@@ -155,31 +123,32 @@ export default function AboutPage() {
           <div className="mb-9 grid gap-6 md:grid-cols-[1fr_0.8fr] md:items-end">
             <div>
               <Kicker className="text-primary before:bg-primary">
-                What guides us
+                Core Values
               </Kicker>
               <h2 className="mt-4 max-w-[620px] text-[clamp(34px,4.4vw,54px)]">
-                Values lived every day.
+                Discipline, Commitment, Diligence and Spiritual Development.
               </h2>
             </div>
             <p className="max-w-[500px] text-muted md:justify-self-end">
-              These shared commitments shape how we learn, work together and
-              care for our school community.
+              We offer boarding house to children from age 4 and above.
+              Boarders are expected to bring a medical certificate of fitness
+              when coming to the hostel.
             </p>
           </div>
           <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
-            {values.map((value) => (
+            {values.map((value, index) => (
               <article
-                key={value.number}
+                key={value}
                 className="border-t border-primary pt-4"
               >
                 <span className="font-serif text-2xl text-primary">
-                  {value.number}
+                  {String(index + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-3 mb-2 text-[22px]">{value.title}</h3>
-                <p className="text-sm text-muted">{value.text}</p>
+                <h3 className="mt-3 mb-2 text-[22px]">{value}</h3>
               </article>
             ))}
           </div>
+          <p className="mt-7 text-sm text-muted">Mate means “God’s help”.</p>
         </Container>
       </section>
 
@@ -195,20 +164,20 @@ export default function AboutPage() {
               </h2>
             </div>
             <p className="max-w-[500px] text-muted md:justify-self-end">
-              Our school leaders work across the stages to support students,
-              families and staff.
+              Leadership names, roles and profile details will be added
+              after confirmation with the school.
             </p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {leadershipTeam.map((leader) => (
               <article
-                key={leader.title}
+                key={leader.image}
                 className="overflow-hidden rounded-[22px] border border-line bg-white"
               >
                 <div className="relative aspect-[4/4.2]">
                   <Image
                     src={leader.image}
-                    alt={`${leader.title} portrait`}
+                    alt="Mate school leadership portrait"
                     fill
                     sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
                     className="object-cover"
@@ -216,13 +185,9 @@ export default function AboutPage() {
                 </div>
                 <div className="p-5">
                   <p className="text-xs font-bold tracking-[0.12em] text-primary uppercase">
-                    {leader.role}
+                    Leadership
                   </p>
-                  <h3 className="mt-2 text-[21px]">{leader.title}</h3>
-                  <p className="mt-1 text-sm font-semibold text-muted">
-                    {leader.name}
-                  </p>
-                  <p className="mt-3 text-sm text-muted">{leader.focus}</p>
+                  <h3 className="mt-2 text-[21px]">Name to be confirmed</h3>
                 </div>
               </article>
             ))}

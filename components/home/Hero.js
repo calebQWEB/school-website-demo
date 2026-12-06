@@ -13,7 +13,7 @@ export default function Hero() {
       <div className="mx-auto grid max-w-[1180px] items-center gap-5 px-7 pt-12 pb-[110px] lg:grid-cols-[1.1fr_0.9fr] lg:pt-14 lg:pb-[120px]">
         <div>
           <div className="rise mb-6 flex items-center gap-4 text-[clamp(14px,2vw,18px)] font-medium text-accent-light before:h-px before:w-12 before:bg-accent before:content-['']">
-            A world-class learning community
+            Christian values. Moral and spiritual growth.
           </div>
           <h1
             className="rise mb-6 text-[clamp(46px,11.5vw,112px)] tracking-[-0.03em] lg:text-[clamp(64px,7vw,92px)]"
@@ -28,8 +28,9 @@ export default function Hero() {
             className="rise mb-7 max-w-[660px] text-[clamp(18px,2.7vw,24px)] text-white/70"
             style={{ animationDelay: "0.2s" }}
           >
-            A future-ready education that develops confidence, character and the
-            skills to contribute meaningfully in a changing world.
+            An international curriculum with Christian moral and spiritual
+            emphasis, social values and a love of Nigeria. Children from all
+            backgrounds are welcome.
           </p>
           <div
             className="rise flex flex-wrap gap-4"

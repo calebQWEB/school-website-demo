@@ -210,7 +210,7 @@ export default function SchoolCalendar() {
                   </div>
                   <p className="text-xs text-white/60">
                     {range ? `${range} · ` : ""}
-                    {e.time}
+                    {e.dateLabel || e.time}
                   </p>
                 </div>
               </div>

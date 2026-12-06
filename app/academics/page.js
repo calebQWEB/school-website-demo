@@ -3,6 +3,7 @@ import Container from "@/components/Container";
 import ImagePlaceholder from "@/components/ImagePlaceholder";
 import { Kicker } from "@/components/SectionHead";
 import { about, programs } from "@/lib/content";
+import { site } from "@/lib/site";
 
 export const metadata = {
   title: "Academics",
@@ -47,6 +48,9 @@ export default function AcademicsPage() {
             </h1>
             <p className="mx-auto mb-8 max-w-[660px] text-lg text-muted">
               {programs.text}
+            </p>
+            <p className="mx-auto mb-8 max-w-[660px] text-sm text-muted">
+              {about.admissionStatement}
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <Button href="#pathways">Explore the pathways</Button>
@@ -109,6 +113,17 @@ export default function AcademicsPage() {
                   rounded="rounded-full"
                 />
               </article>
+            ))}
+          </div>
+          <div className="mt-7 grid gap-4 border-t border-white/15 pt-5 md:grid-cols-2">
+            {site.campuses.map((campus) => (
+              <address
+                key={campus.shortName}
+                className="text-sm not-italic text-white/75"
+              >
+                <p className="font-semibold text-white">{campus.name}</p>
+                <p className="mt-1">{campus.address}</p>
+              </address>
             ))}
           </div>
         </Container>

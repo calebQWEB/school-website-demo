@@ -7,25 +7,8 @@ import { site } from "@/lib/site";
 export const metadata = {
   title: "Contact",
   description:
-    "Contact Mate Group of Schools by phone or email, find our Lagos address, or arrange a campus visit.",
+    "Contact Mate Nursery and Primary School or Mate Comprehensive High School at their Ketu campuses, or arrange a visit.",
 };
-
-const phoneHref = `tel:${site.phone.replace(/\s+/g, "")}`;
-
-const contactMethods = [
-  {
-    label: "Call the school",
-    value: site.phone,
-    href: phoneHref,
-    detail: "For questions that are easier to talk through.",
-  },
-  {
-    label: "Email the school",
-    value: site.email,
-    href: `mailto:${site.email}`,
-    detail: "Send a message whenever it suits you.",
-  },
-];
 
 export default function ContactPage() {
   return (
@@ -42,53 +25,40 @@ export default function ContactPage() {
             </p>
           </div>
           <div className="space-y-5">
-            <address className="rounded-[22px] border border-line bg-soft p-6 not-italic sm:p-8">
-              <div className="grid gap-6 md:grid-cols-[1.15fr_1fr_1fr] md:items-center">
-                <div className="flex items-start gap-4">
-                  <span
-                    className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-primary text-accent-light"
-                    aria-hidden="true"
+            <div className="grid gap-5 md:grid-cols-2">
+              {site.campuses.map((campus) => (
+                <address
+                  key={campus.shortName}
+                  className="rounded-[22px] border border-line bg-soft p-6 not-italic sm:p-8"
+                >
+                  <p className="mb-1 text-xs font-bold tracking-[0.12em] text-primary uppercase">
+                    {campus.shortName}
+                  </p>
+                  <p className="font-semibold">{campus.name}</p>
+                  <p className="mt-1 text-sm text-muted">{campus.address}</p>
+                  <a
+                    href={`tel:${campus.tel}`}
+                    className="mt-4 inline-block text-sm font-semibold text-primary transition hover:text-primary-light"
                   >
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="h-6 w-6"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.7"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
-                      <circle cx="12" cy="10" r="2.5" />
-                    </svg>
-                  </span>
-                  <div>
-                    <p className="mb-1 text-xs font-bold tracking-[0.12em] text-primary uppercase">
-                      School address
-                    </p>
-                    <p className="text-lg font-semibold">{site.address}</p>
-                    <p className="mt-1 text-sm text-muted">Lagos, Nigeria</p>
-                  </div>
-                </div>
-                {contactMethods.map((method) => (
-                  <div
-                    key={method.label}
-                    className="border-t border-line pt-5 md:border-t-0 md:border-l md:pt-0 md:pl-6"
-                  >
-                    <p className="mb-1 text-xs font-bold tracking-[0.12em] text-primary uppercase">
-                      {method.label}
-                    </p>
-                    <a
-                      href={method.href}
-                      className="break-all text-lg font-semibold text-primary transition hover:text-primary-light"
-                    >
-                      {method.value}
-                    </a>
-                    <p className="mt-1 text-sm text-muted">{method.detail}</p>
-                  </div>
-                ))}
+                    Call {campus.phone}
+                  </a>
+                </address>
+              ))}
+              <div className="rounded-[22px] border border-line bg-soft p-6 md:col-span-2 sm:p-8">
+                <p className="mb-1 text-xs font-bold tracking-[0.12em] text-primary uppercase">
+                  Email both schools
+                </p>
+                <a
+                  href={`mailto:${site.email}`}
+                  className="break-all text-lg font-semibold text-primary transition hover:text-primary-light"
+                >
+                  {site.email}
+                </a>
+                <p className="mt-1 text-sm text-muted">
+                  Send a message whenever it suits you.
+                </p>
               </div>
-            </address>
+            </div>
             <div className="flex justify-end">
               <Button href="/schedule-visit">Plan a campus visit</Button>
             </div>

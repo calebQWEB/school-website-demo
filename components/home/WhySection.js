@@ -43,6 +43,13 @@ export default function WhySection() {
                 </div>
               ))}
             </div>
+            <p className="mt-5 border-t border-line pt-4 text-sm text-muted">
+              <span className="font-semibold text-primary">Motto:</span>{" "}
+              {about.motto}
+              <br />
+              <span className="font-semibold text-primary">Core Values:</span>{" "}
+              {about.coreValues.join(", ")}
+            </p>
           </div>
         </div>
       </Container>

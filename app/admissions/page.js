@@ -229,6 +229,10 @@ export default function AdmissionsPage() {
             Age ranges are a guide; final year-group placement is confirmed by
             the school.
           </p>
+          <p className="mt-3 text-sm text-muted">
+            The High School’s Year 7 Common Entrance exam is held in March,
+            April and May.
+          </p>
         </Container>
       </section>
 
@@ -247,19 +251,30 @@ export default function AdmissionsPage() {
               your child.
             </p>
           </div>
-          <ul className="divide-y divide-line border-y border-line">
-            {preparationList.map((item) => (
-              <li key={item} className="flex gap-4 py-4">
-                <span
-                  className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-soft text-xs font-bold text-primary"
-                  aria-hidden="true"
-                >
-                  ✓
-                </span>
-                <span className="text-sm text-muted">{item}</span>
-              </li>
-            ))}
-          </ul>
+          <div>
+            <ul className="divide-y divide-line border-y border-line">
+              {preparationList.map((item) => (
+                <li key={item} className="flex gap-4 py-4">
+                  <span
+                    className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-soft text-xs font-bold text-primary"
+                    aria-hidden="true"
+                  >
+                    ✓
+                  </span>
+                  <span className="text-sm text-muted">{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-sm text-muted">
+              We offer boarding house to children from age 4 and above. Boarders
+              are expected to bring a medical certificate of fitness when
+              coming to the hostel.
+            </p>
+            <p className="mt-4 text-sm text-muted">
+              The schools’ prospectus is available for purchase at the
+              administration offices on the school premises.
+            </p>
+          </div>
         </Container>
       </section>
 

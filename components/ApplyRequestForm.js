@@ -2,8 +2,6 @@
 
 import Button from "@/components/Button";
 
-const schoolStages = ["Early Years", "Primary School", "Secondary School"];
-
 const entryOptions = [
   "As soon as a place is available",
   "Next term",
@@ -11,7 +9,7 @@ const entryOptions = [
   "Not sure yet",
 ];
 
-export default function ApplyRequestForm({ email }) {
+export default function ApplyRequestForm({ email, campuses }) {
   function handleSubmit(event) {
     event.preventDefault();
 
@@ -19,7 +17,7 @@ export default function ApplyRequestForm({ email }) {
     const guardianName = String(formData.get("guardianName") ?? "").trim();
     const replyTo = String(formData.get("email") ?? "").trim();
     const phone = String(formData.get("phone") ?? "").trim();
-    const stage = String(formData.get("stage") ?? schoolStages[0]);
+    const campus = String(formData.get("campus") ?? "");
     const yearGroup = String(formData.get("yearGroup") ?? "").trim();
     const entryPlan = String(formData.get("entryPlan") ?? entryOptions[3]);
     const message = String(formData.get("message") ?? "").trim();
@@ -29,7 +27,7 @@ export default function ApplyRequestForm({ email }) {
         `Parent/guardian name: ${guardianName}`,
         `Email: ${replyTo}`,
         `Phone: ${phone || "Not provided"}`,
-        `School stage: ${stage}`,
+        `School: ${campus}`,
         `Year group or age: ${yearGroup || "Not provided"}`,
         `Intended start: ${entryPlan}`,
         "",
@@ -110,20 +108,21 @@ export default function ApplyRequestForm({ email }) {
 
         <div>
           <label
-            htmlFor="application-stage"
+            htmlFor="application-campus"
             className="mb-2 block text-sm font-semibold"
           >
-            School stage
+            School
           </label>
           <select
-            id="application-stage"
-            name="stage"
-            defaultValue={schoolStages[0]}
+            id="application-campus"
+            name="campus"
+            required
+            defaultValue={campuses[0]?.name ?? ""}
             className="w-full rounded-xl border border-line bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
           >
-            {schoolStages.map((stage) => (
-              <option key={stage} value={stage}>
-                {stage}
+            {campuses.map((campus) => (
+              <option key={campus.shortName} value={campus.name}>
+                {campus.name}
               </option>
             ))}
           </select>

@@ -253,6 +253,16 @@ export default function SecondarySchoolPage() {
               </article>
             ))}
           </div>
+          <div className="mt-7 space-y-3 border-t border-line pt-5 text-sm text-muted">
+            <p>
+              High School facilities include Chemistry, Physics and Biology
+              laboratories, plus a computer room.
+            </p>
+            <p>
+              Students have sat state and national exams at the junior level
+              since 2002, and WAEC and NECO since 2005.
+            </p>
+          </div>
         </Container>
       </section>
 

@@ -6,14 +6,14 @@ import { calendar } from "@/lib/content";
 export const metadata = {
   title: "School Calendar",
   description:
-    "View the 2026–27 term dates, school events and holidays at Mate Group of Schools.",
+    "View school term dates and sample events for Mate Nursery and Primary School and Mate Comprehensive High School.",
 };
 
 const terms = [
   {
     number: "01",
     name: "First Term",
-    start: "2026-09-07",
+    start: "2026-09-14",
     end: "2026-12-18",
     text: "Welcome back, settle into routines and build a strong start to the school year.",
   },

@@ -2,14 +2,7 @@
 
 import Button from "@/components/Button";
 
-const schoolStages = [
-  "Early Years",
-  "Primary School",
-  "Secondary School",
-  "General campus visit",
-];
-
-export default function VisitRequestForm({ email }) {
+export default function VisitRequestForm({ email, campuses }) {
   function handleSubmit(event) {
     event.preventDefault();
 
@@ -17,7 +10,7 @@ export default function VisitRequestForm({ email }) {
     const name = String(formData.get("name") ?? "").trim();
     const replyTo = String(formData.get("email") ?? "").trim();
     const phone = String(formData.get("phone") ?? "").trim();
-    const stage = String(formData.get("stage") ?? schoolStages[0]);
+    const campus = String(formData.get("campus") ?? "");
     const preferredDate = String(formData.get("preferredDate") ?? "").trim();
     const preferredTime = String(formData.get("preferredTime") ?? "").trim();
     const notes = String(formData.get("notes") ?? "").trim();
@@ -27,7 +20,7 @@ export default function VisitRequestForm({ email }) {
         `Name: ${name}`,
         `Email: ${replyTo}`,
         `Phone: ${phone || "Not provided"}`,
-        `School stage: ${stage}`,
+        `Campus: ${campus}`,
         `Preferred date: ${preferredDate || "Flexible"}`,
         `Preferred time: ${preferredTime || "Flexible"}`,
         "",
@@ -107,20 +100,21 @@ export default function VisitRequestForm({ email }) {
 
         <div>
           <label
-            htmlFor="visit-stage"
+            htmlFor="visit-campus"
             className="mb-2 block text-sm font-semibold"
           >
-            School stage
+            School campus
           </label>
           <select
-            id="visit-stage"
-            name="stage"
-            defaultValue={schoolStages[0]}
+            id="visit-campus"
+            name="campus"
+            required
+            defaultValue={campuses[0]?.name ?? ""}
             className="w-full rounded-xl border border-line bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
           >
-            {schoolStages.map((stage) => (
-              <option key={stage} value={stage}>
-                {stage}
+            {campuses.map((campus) => (
+              <option key={campus.shortName} value={campus.name}>
+                {campus.name}
               </option>
             ))}
           </select>

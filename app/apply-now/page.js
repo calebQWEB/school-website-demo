@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export const metadata = {
   title: "Apply Now",
   description:
-    "Request current application details and guidance on joining Mate Group of Schools.",
+    "Request application details from Mate Nursery and Primary School or Mate Comprehensive High School.",
 };
 
 const nextSteps = [
@@ -52,14 +52,23 @@ export default function ApplyNowPage() {
             </div>
 
             <p className="mt-5 text-sm text-muted">
-              Prefer to contact Admissions directly? Call{" "}
-              <a
-                href={`tel:${site.phone.replace(/\s+/g, "")}`}
-                className="font-semibold text-primary underline decoration-primary underline-offset-4"
-              >
-                {site.phone}
-              </a>{" "}
-              or email{" "}
+              Contact Admissions directly:
+            </p>
+            <ul className="mt-2 space-y-2 text-sm">
+              {site.campuses.map((campus) => (
+                <li key={campus.shortName}>
+                  <span className="font-semibold">{campus.shortName}: </span>
+                  <a
+                    href={`tel:${campus.tel}`}
+                    className="font-semibold text-primary underline decoration-primary underline-offset-4"
+                  >
+                    {campus.phone}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-sm text-muted">
+              Email both schools{" "}
               <a
                 href={`mailto:${site.email}?subject=Application%20details%20request`}
                 className="font-semibold text-primary underline decoration-primary underline-offset-4"
@@ -70,7 +79,7 @@ export default function ApplyNowPage() {
             </p>
           </div>
 
-          <ApplyRequestForm email={site.email} />
+          <ApplyRequestForm email={site.email} campuses={site.campuses} />
         </Container>
       </section>
     </main>

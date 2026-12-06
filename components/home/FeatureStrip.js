@@ -1,6 +1,6 @@
 const features = [
   { title: "Academic Excellence", text: "Inquiry-led global curriculum" },
-  { title: "Holistic Growth", text: "Mind, body and character" },
+  { title: "Moral & Spiritual Growth", text: "Christian values and character" },
   { title: "Global Perspective", text: "A connected international community" },
   { title: "Future Ready", text: "Creativity, leadership and technology" },
 ];

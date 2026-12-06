@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 export const metadata = {
   title: "Schedule a Visit",
   description:
-    "Request a campus visit at Mate Group of Schools and meet the team supporting your child's learning journey.",
+    "Request a visit to Mate Nursery and Primary School or Mate Comprehensive High School in Ketu, Lagos.",
 };
 
 export default function ScheduleVisitPage() {
@@ -21,10 +21,23 @@ export default function ScheduleVisitPage() {
               Tell us what works for your family.
             </h1>
             <p className="text-muted">
-              Share your preferred date and the school stage you’re interested
-              in. Our admissions team will get in touch to confirm a suitable
-              time.
+              Share your preferred date and the school you’d like to visit. The
+              admissions team will get in touch to confirm a suitable time.
             </p>
+            <div className="mt-5 space-y-4">
+              {site.campuses.map((campus) => (
+                <div key={campus.shortName} className="border-t border-line pt-3">
+                  <p className="font-semibold">{campus.name}</p>
+                  <p className="text-sm text-muted">{campus.address}</p>
+                  <a
+                    href={`tel:${campus.tel}`}
+                    className="text-sm font-semibold text-primary underline decoration-primary underline-offset-4"
+                  >
+                    {campus.phone}
+                  </a>
+                </div>
+              ))}
+            </div>
             <p className="mt-5 text-sm text-muted">
               Your request is not confirmed until the school contacts you.
               Prefer to email directly?{" "}
@@ -37,7 +50,7 @@ export default function ScheduleVisitPage() {
               .
             </p>
           </div>
-          <VisitRequestForm email={site.email} />
+          <VisitRequestForm email={site.email} campuses={site.campuses} />
         </Container>
       </section>
     </main>

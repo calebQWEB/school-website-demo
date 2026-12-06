@@ -3,8 +3,6 @@ import Logo from "./Logo";
 import { site } from "@/lib/site";
 
 const link = "block transition hover:text-accent-light";
-const phoneHref = `tel:${site.phone.replace(/\s+/g, "")}`;
-
 export default function Footer() {
   return (
     <footer className="mt-10 bg-primary pt-[72px] pb-[104px] text-[14.5px] text-white/65 lg:pb-9">
@@ -15,7 +13,7 @@ export default function Footer() {
               <Logo />
             </div>
             <p className="max-w-[280px]">
-              Nurturing curious minds and confident leaders since 1999.
+              Nurturing curious minds and confident leaders since 1973.
             </p>
           </div>
           <div className="space-y-2.5">
@@ -53,12 +51,20 @@ export default function Footer() {
             <h4 className="mb-4 text-[15px] font-semibold text-white">
               Contact
             </h4>
-            <p className="block">{site.address}</p>
+            {site.campuses.map((campus) => (
+              <div key={campus.shortName}>
+                <p className="font-semibold text-white/85">{campus.shortName}</p>
+                <p>{campus.address}</p>
+                <a
+                  href={`tel:${campus.tel}`}
+                  className={link}
+                >
+                  {campus.phone}
+                </a>
+              </div>
+            ))}
             <a href={`mailto:${site.email}`} className={link}>
               {site.email}
-            </a>
-            <a href={phoneHref} className={link}>
-              {site.phone}
             </a>
           </div>
         </div>
